@@ -1,0 +1,604 @@
+/* ════════════════════════════════════════════════════
+   flexfit.css  –  FlexFit Website Layout
+   Uses: display:grid, grid-template-columns/rows, gap,
+         position:relative, position:absolute
+════════════════════════════════════════════════════ */
+
+/* ─── CSS Variables ──────────────────────────────── */
+:root {
+  --yellow:   #F5C800;
+  --black:    #111111;
+  --white:    #FFFFFF;
+  --cream:    #F5EFE0;
+  --blush:    #E8C4B8;
+  --dark-bg:  #1C1C1E;
+  --olive:    #3B3A2E;
+  --gap:      12px;
+  --radius:   18px;
+  --font-head: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+
+/* ─── Reset & Base ───────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--dark-bg);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding: 16px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ════════════════════════════════════════════════════
+   MAIN BENTO GRID
+════════════════════════════════════════════════════ */
+.bento {
+  display: grid;
+  grid-template-columns: 260px 1fr 220px 240px;
+  grid-template-rows: 260px 200px 240px;
+  gap: var(--gap);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ─── Shared Card Base ───────────────────────────── */
+.card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;   /* enables absolute children */
+}
+
+/* ════════════════════════════════════════════════════
+   CARD 1 – Hero Photo  (col 1 / row 1–2)
+════════════════════════════════════════════════════ */
+.card-hero-photo {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background: #2a2018;
+}
+
+/* Stats overlay anchored to bottom */
+.hero-stats {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.88) 60%, transparent);
+}
+
+.stat-pill {
+  background: rgba(25, 25, 25, 0.85);
+  border-radius: 10px;
+  padding: 8px 6px;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  gap: 2px;
+}
+
+.stat-pill .icon  { font-size: 15px; }
+
+.stat-pill .val {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--white);
+}
+
+.stat-pill .label {
+  font-size: 9px;
+  color: #aaa;
+  letter-spacing: 0.5px;
+}
+
+/* ════════════════════════════════════════════════════
+   CARD 2 – App Promo  (col 2 / row 1)
+════════════════════════════════════════════════════ */
+.card-app-promo {
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--yellow);
+  padding: 28px 28px 24px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+}
+
+/* Sound-bar decoration – absolutely positioned top-right */
+.sound-bars {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: grid;
+  grid-template-columns: repeat(6, 4px);
+  gap: 3px;
+  align-items: flex-end;
+  height: 40px;
+}
+
+.sound-bars span {
+  background: rgba(0,0,0,0.35);
+  border-radius: 2px;
+  width: 4px;
+}
+
+.sound-bars span:nth-child(1) { height: 55%; }
+.sound-bars span:nth-child(2) { height: 90%; }
+.sound-bars span:nth-child(3) { height: 70%; }
+.sound-bars span:nth-child(4) { height: 100%; }
+.sound-bars span:nth-child(5) { height: 60%; }
+.sound-bars span:nth-child(6) { height: 80%; }
+
+/* Big lightning watermark */
+.lightning-bg {
+  position: absolute;
+  right: -10px;
+  bottom: 30px;
+  font-size: 160px;
+  color: rgba(0,0,0,0.08);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.promo-text {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1.15;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+}
+
+.store-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.store-btn {
+  background: var(--black);
+  color: var(--white);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.store-icon { font-size: 16px; }
+
+/* ════════════════════════════════════════════════════
+   CARD 3 – Typography  (col 3 / row 1)
+════════════════════════════════════════════════════ */
+.card-typography {
+  grid-column: 3;
+  grid-row: 1;
+  background: var(--white);
+  padding: 28px 24px;
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr;
+  align-content: start;
+}
+
+.type-label {
+  font-size: 10px;
+  color: #888;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.type-heading {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--black);
+}
+
+.type-body {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+/* Color swatch bar */
+.color-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 0;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.bar-blush  { background: var(--blush); }
+.bar-yellow { background: var(--yellow); }
+.bar-black  { background: var(--black); }
+
+/* ════════════════════════════════════════════════════
+   CARD 4 – Slogan  (col 4 / row 1)
+════════════════════════════════════════════════════ */
+.card-slogan {
+  grid-column: 4;
+  grid-row: 1;
+  background: var(--white);
+  padding: 22px 22px 20px;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 10px;
+}
+
+.slogan-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.badge-dot.yellow { background: var(--yellow); }
+.badge-dot.black  { background: var(--black); }
+
+.badge-text {
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 0.5px;
+}
+
+.slogan-text {
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1.1;
+  align-self: center;
+}
+
+.slogan-address {
+  background: var(--blush);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--black);
+  line-height: 1.5;
+}
+
+.pin { font-size: 16px; }
+
+.slogan-url {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: 0.5px;
+}
+
+/* ════════════════════════════════════════════════════
+   CARD 5 – Tagline  (col 2 / row 2)
+════════════════════════════════════════════════════ */
+.card-tagline {
+  grid-column: 2;
+  grid-row: 2;
+  background: var(--white);
+  padding: 28px 28px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+}
+
+.tagline-text {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1.15;
+  align-self: center;
+}
+
+.tagline-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: 0.4px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--yellow);
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════════════════
+   CARD 6 – Logo  (col 3–4 / row 2)
+════════════════════════════════════════════════════ */
+.card-logo {
+  grid-column: 3 / 5;
+  grid-row: 2;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo-icon {
+  width: 52px;
+  height: 62px;
+}
+
+.logo-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.logo-name {
+  font-family: var(--font-head);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--black);
+  letter-spacing: -1px;
+}
+
+/* ════════════════════════════════════════════════════
+   CARD 7 – Visit Site Photo  (col 1 / row 3)
+════════════════════════════════════════════════════ */
+.card-visit {
+  grid-column: 1;
+  grid-row: 3;
+  background: #1a1a1a;
+}
+
+/* Dark gradient overlay */
+.visit-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px 20px;
+}
+
+.visit-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.arrow-box {
+  width: 36px;
+  height: 36px;
+  background: var(--olive);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* ════════════════════════════════════════════════════
+   CARD 8 – Trainers  (col 2 / row 3)
+════════════════════════════════════════════════════ */
+.card-trainers {
+  grid-column: 2;
+  grid-row: 3;
+  background: var(--white);
+  padding: 28px 28px;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  gap: 8px;
+}
+
+.trainers-heading {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1.15;
+  align-self: center;
+}
+
+.trainer-count {
+  font-family: var(--font-head);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1;
+}
+
+.trainer-label {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.trainer-avatars {
+  display: flex;
+  gap: 0;
+}
+
+.trainer-avatars img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  margin-left: -8px;
+  object-fit: cover;
+}
+
+.trainer-avatars img:first-child { margin-left: 0; }
+
+/* ════════════════════════════════════════════════════
+   CARD 9 – Feature Photo  (col 3 / row 3)
+════════════════════════════════════════════════════ */
+.card-feature-photo {
+  grid-column: 3;
+  grid-row: 3;
+  background: #d4c8a0;
+}
+
+/* Yellow lightning overlay – absolutely positioned */
+.feature-lightning {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 160px;
+  color: rgba(245, 200, 0, 0.55);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════════════
+   CARD 10 – App Notification  (col 4 / row 2–3)
+════════════════════════════════════════════════════ */
+.card-app-notify {
+  grid-column: 4;
+  grid-row: 2 / 4;
+  background: var(--blush);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  padding: 18px 18px 0;
+}
+
+.notify-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.notify-logo {
+  width: 28px;
+  height: 28px;
+  background: var(--black);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--yellow);
+}
+
+.notify-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.notify-time {
+  font-size: 12px;
+  color: #888;
+}
+
+/* Phone-frame inner area */
+.notify-photo {
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.notify-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* CTA overlay on bottom of phone card */
+.notify-cta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 70%, transparent);
+  padding: 20px 16px 24px;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+
+.notify-heading {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.notify-btn {
+  background: var(--yellow);
+  color: var(--black);
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  letter-spacing: 0.3px;
+}
