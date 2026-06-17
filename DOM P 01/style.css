@@ -1,0 +1,329 @@
+/* style.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #f4f7fc;
+    color: #1e293b;
+    padding: 2rem 1rem;
+    transition: background 0.25s, color 0.25s;
+    min-height: 100vh;
+}
+
+body[data-theme="dark"] {
+    background: #0b1120;
+    color: #e2e8f0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* cards */
+.card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+    padding: 1.5rem 2rem;
+    border-radius: 28px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+body[data-theme="dark"] .card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+/* theme toggle */
+.theme-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.theme-btn {
+    background: #e2e8f0;
+    border: none;
+    padding: 0.5rem 1.4rem;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: 0.2s;
+    font-size: 0.95rem;
+}
+
+body[data-theme="dark"] .theme-btn {
+    background: #2d3a52;
+    color: #f1f5f9;
+}
+
+/* form */
+.task-form {
+    margin-bottom: 2rem;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 1.2rem;
+}
+
+.form-group {
+    flex: 1 1 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.form-group label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.6rem 1rem;
+    border-radius: 40px;
+    border: 1px solid #d1d9e6;
+    background: white;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+body[data-theme="dark"] .form-group input,
+body[data-theme="dark"] .form-group select {
+    background: #2d3a52;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+.btn {
+    padding: 0.6rem 1.6rem;
+    border: none;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: scale(0.97);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #94a3b8;
+    color: #1e293b;
+}
+
+body[data-theme="dark"] .btn-outline {
+    color: #e2e8f0;
+    border-color: #64748b;
+}
+
+.btn-outline:hover {
+    background: #e2e8f0;
+}
+
+body[data-theme="dark"] .btn-outline:hover {
+    background: #334155;
+}
+
+/* task grid */
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.task-stats {
+    display: flex;
+    gap: 1.2rem;
+    font-size: 0.95rem;
+    background: #eef2f6;
+    padding: 0.3rem 1.2rem;
+    border-radius: 40px;
+}
+
+body[data-theme="dark"] .task-stats {
+    background: #2d3a52;
+}
+
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.2rem;
+}
+
+/* task card */
+.task-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.2rem 1.2rem 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    border: 1px solid #e9edf3;
+    transition: 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+body[data-theme="dark"] .task-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.task-card .task-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.task-card .task-category {
+    font-size: 0.75rem;
+    background: #dbeafe;
+    padding: 0.2rem 0.8rem;
+    border-radius: 40px;
+    align-self: flex-start;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+body[data-theme="dark"] .task-card .task-category {
+    background: #2d3a52;
+    color: #b9d0f0;
+}
+
+.task-card .task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+}
+
+.task-card .task-actions button {
+    border: none;
+    background: #eef2f6;
+    padding: 0.25rem 0.9rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+body[data-theme="dark"] .task-card .task-actions button {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.task-card .task-actions button:hover {
+    background: #d1d9e6;
+}
+
+.task-card.completed {
+    opacity: 0.7;
+    text-decoration: line-through 2px #22c55e;
+}
+
+/* propagation demo */
+.propagation-demo {
+    margin-top: 2rem;
+}
+
+.demo-box {
+    padding: 1rem 1.5rem;
+    border-radius: 20px;
+    margin: 0.5rem 0;
+    border: 2px dashed #64748b;
+    font-weight: 500;
+    transition: 0.1s;
+}
+
+.grandparent {
+    background: #e2e8f0;
+    border-color: #475569;
+}
+
+.parent {
+    background: #cbd5e1;
+    border-color: #334155;
+    margin-left: 2rem;
+}
+
+.demo-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0.4rem 1.2rem;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body[data-theme="dark"] .grandparent {
+    background: #2d3a52;
+}
+
+body[data-theme="dark"] .parent {
+    background: #1e293b;
+}
+
+/* pipeline */
+.pipeline-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.6rem;
+    margin: 1rem 0;
+}
+
+.pipe-node {
+    background: #dbeafe;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+body[data-theme="dark"] .pipe-node {
+    background: #2d3a52;
+    color: #dbeafe;
+}
+
+.pipe-arrow {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: #64748b;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+    .card {
+        padding: 1rem;
+    }
+    .form-row {
+        flex-direction: column;
+    }
+}

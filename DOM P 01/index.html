@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager · DOM</title>
+    <!-- separate CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- THEME TOGGLE -->
+        <div class="theme-bar">
+            <button class="theme-btn" id="themeToggle" data-theme="light">
+                <span id="themeIcon">☀️</span> <span id="themeLabel">Light</span>
+            </button>
+        </div>
+
+        <!-- TASK FORM -->
+        <section class="task-form card">
+            <h2>📋 New Task</h2>
+            <form id="taskForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle" placeholder="Write a report..." required />
+                    </div>
+                    <div class="form-group">
+                        <label for="taskCategory">Category</label>
+                        <select id="taskCategory">
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">➕ Add Task</button>
+            </form>
+            <!-- attribute vs property demo (inline) -->
+            <div style="margin-top: 0.75rem; font-size: 0.85rem; opacity:0.8;">
+                <code>input.value</code> vs <code>input.getAttribute("value")</code> — see console logs on submit.
+            </div>
+        </section>
+
+        <!-- TASK LIST (parent container for delegation) -->
+        <section class="task-list" id="taskListContainer">
+            <div class="task-header">
+                <h2>📌 Tasks</h2>
+                <div class="task-stats" id="taskStats">
+                    <span>✅ <span id="completedCount">0</span></span>
+                    <span>⏳ <span id="pendingCount">0</span></span>
+                </div>
+            </div>
+            <div id="taskList" class="task-grid">
+                <!-- tasks will be rendered here -->
+            </div>
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="btn btn-outline" id="clearAllBtn">🗑️ Clear All</button>
+                <button class="btn btn-outline" id="searchBtn">🔍 Filter by category</button>
+                <input type="text" id="searchInput" placeholder="Category filter..." style="padding:0.4rem 0.8rem; border-radius:40px; border:1px solid #ccc;" />
+            </div>
+        </section>
+
+        <!-- EVENT PROPAGATION DEMO (bubbling/capturing) -->
+        <section class="propagation-demo card" style="margin-top: 2.5rem;">
+            <h3>🔄 Event Propagation (Bubbling & Capturing)</h3>
+            <div id="grandparent" class="demo-box grandparent">
+                Grandparent
+                <div id="parent" class="demo-box parent">
+                    Parent
+                    <button id="childButton" class="demo-btn">Child Button</button>
+                </div>
+            </div>
+            <div style="margin-top: 0.5rem; font-size:0.9rem; background:#f0f4ff; padding:0.5rem 1rem; border-radius:12px;">
+                <strong>Console:</strong> click the button to see bubbling & capturing order.
+            </div>
+        </section>
+
+        <!-- RENDER PIPELINE DIAGRAM (static) -->
+        <section class="pipeline card" style="margin-top: 2rem;">
+            <h3>⚙️ Browser Rendering Pipeline</h3>
+            <div class="pipeline-flow">
+                <div class="pipe-node">HTML → Tokenization → DOM Tree</div>
+                <div class="pipe-arrow">⬇</div>
+                <div class="pipe-node">CSS → CSSOM Tree</div>
+                <div class="pipe-arrow">⬇</div>
+                <div class="pipe-node">DOM + CSSOM → Render Tree</div>
+                <div class="pipe-arrow">⬇</div>
+                <div class="pipe-node">Layout → Paint → Composite</div>
+            </div>
+            <p style="margin-top:0.5rem; font-size:0.9rem; opacity:0.8;">
+                <strong>Parsing:</strong> bytes → characters → tokens → nodes → DOM/CSSOM.<br>
+                <strong>Render Tree:</strong> only visible content, combines DOM + CSSOM.
+            </p>
+        </section>
+    </div>
+
+    <!-- separate JS -->
+    <script src="script.js"></script>
+</body>
+</html>
