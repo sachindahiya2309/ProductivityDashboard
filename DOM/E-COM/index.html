@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Product Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+        <div class="container">
+            <h1>
+                <i class="fa-solid fa-store"></i>
+                Product Management Dashboard
+            </h1>
+
+            <p>Manage Products Like a Professional E-Commerce Admin</p>
+        </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+        <!-- ================= FORM SECTION ================= -->
+
+        <section class="form-section">
+
+            <div class="card">
+
+                <h2>
+                    <i class="fa-solid fa-plus"></i>
+                    Add / Update Product
+                </h2>
+
+                <form id="productForm">
+
+                    <input
+                        type="hidden"
+                        id="productId"
+                    >
+
+                    <div class="form-group">
+                        <label>Product Name</label>
+
+                        <input
+                            type="text"
+                            id="productName"
+                            placeholder="Enter Product Name"
+                        >
+
+                        <small class="error" id="nameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product Price</label>
+
+                        <input
+                            type="number"
+                            id="productPrice"
+                            placeholder="Enter Product Price"
+                        >
+
+                        <small class="error" id="priceError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+
+                        <select id="productCategory">
+                            <option value="">Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Shoes">Shoes</option>
+                            <option value="Books">Books</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+
+                        <small class="error" id="categoryError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product Image URL</label>
+
+                        <input
+                            type="text"
+                            id="productImage"
+                            placeholder="https://example.com/image.jpg"
+                        >
+
+                        <small class="error" id="imageError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+
+                        <textarea
+                            id="productDescription"
+                            rows="4"
+                            placeholder="Enter Product Description"
+                        ></textarea>
+
+                        <small class="error" id="descriptionError"></small>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn primary-btn"
+                    >
+                        Save Product
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- ================= CONTROLS ================= -->
+
+        <section class="controls-section">
+
+            <div class="controls">
+
+                <!-- Search -->
+
+                <div class="control-box">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search Product..."
+                    >
+                </div>
+
+                <!-- Filter -->
+
+                <div class="control-box">
+                    <select id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Shoes">Shoes</option>
+                        <option value="Books">Books</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+
+                <!-- Sort -->
+
+                <div class="control-box">
+                    <select id="sortProducts">
+                        <option value="">Sort Products</option>
+                        <option value="low-high">
+                            Price Low → High
+                        </option>
+                        <option value="high-low">
+                            Price High → Low
+                        </option>
+                        <option value="a-z">
+                            Name A → Z
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= STATS ================= -->
+
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p id="productCounter">0</p>
+            </div>
+
+        </section>
+
+        <!-- ================= EMPTY STATE ================= -->
+
+        <section
+            id="emptyState"
+            class="empty-state"
+        >
+            <i class="fa-solid fa-box-open"></i>
+
+            <h2>No Products Found</h2>
+
+            <p>
+                Add your first product to start managing inventory.
+            </p>
+        </section>
+
+        <!-- ================= PRODUCTS ================= -->
+
+        <section>
+
+            <div
+                id="productContainer"
+                class="product-grid"
+            >
+
+                <!-- Dynamic Cards Here -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= TOAST ================= -->
+
+    <div
+        id="toast"
+        class="toast"
+    >
+        Action Completed
+    </div>
+
+    <!-- ================= TEMPLATE ================= -->
+
+    <template id="productTemplate">
+
+        <div
+            class="product-card"
+            data-id=""
+        >
+
+            <div class="image-wrapper">
+
+                <img
+                    class="product-image"
+                    src=""
+                    alt="Product Image"
+                >
+
+            </div>
+
+            <div class="product-content">
+
+                <span class="category-badge"></span>
+
+                <h3 class="product-title"></h3>
+
+                <h2 class="product-price"></h2>
+
+                <p class="product-description"></p>
+
+                <div class="card-actions">
+
+                    <button
+                        class="btn edit-btn"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Edit
+                    </button>
+
+                    <button
+                        class="btn delete-btn"
+                    >
+                        <i class="fa-solid fa-trash"></i>
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </template>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-icon">₹</span>
+        <span class="logo-text">FinTrack <span>Pro</span></span>
+      </div>
+      <h2>Welcome Back</h2>
+      <p class="auth-sub">Login to track your finances</p>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" />
+      </div>
+      <div id="loginError" class="error-msg"></div>
+      <button class="btn-primary full-width" onclick="App.login()">Login</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="App.showRegister()">Register here</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div id="registerPage" class="auth-page hidden">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-icon">₹</span>
+        <span class="logo-text">FinTrack <span>Pro</span></span>
+      </div>
+      <h2>Create Account</h2>
+      <p class="auth-sub">Start tracking your money today</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="regUsername" placeholder="Choose a username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Create password" />
+      </div>
+      <div id="registerError" class="error-msg"></div>
+      <button class="btn-primary full-width" onclick="App.register()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="App.showLogin()">Login here</a></p>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainApp" class="hidden">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="logo-icon">₹</span>
+        <span class="logo-text">FinTrack <span>Pro</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" onclick="App.showPage('dashboard', this)">Dashboard</a>
+        <a href="#" class="nav-link" onclick="App.showPage('settings', this)">Settings</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-add" onclick="App.openModal()">+ Add</button>
+        <button class="btn-logout" onclick="App.logout()">Logout</button>
+        <button class="theme-toggle" onclick="App.toggleTheme()" title="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+      <button class="hamburger" onclick="App.toggleMobileMenu()" id="hamburger">☰</button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu hidden" id="mobileMenu">
+      <a href="#" onclick="App.showPage('dashboard'); App.closeMobileMenu()">Dashboard</a>
+      <a href="#" onclick="App.showPage('settings'); App.closeMobileMenu()">Settings</a>
+      <a href="#" onclick="App.openModal(); App.closeMobileMenu()">+ Add Transaction</a>
+      <a href="#" onclick="App.logout()">Logout</a>
+    </div>
+
+    <!-- DASHBOARD -->
+    <main id="dashboardSection" class="page-section">
+      <div class="container">
+
+        <div class="page-header">
+          <div>
+            <h1 id="greetingText">Good morning 👋</h1>
+            <p class="page-sub">Here's your financial overview</p>
+          </div>
+          <div class="header-badge" id="txCountBadge">0 transactions</div>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="cards-grid">
+          <div class="card card-balance">
+            <div class="card-label">Current Balance</div>
+            <div class="card-value" id="balanceVal">₹0.00</div>
+            <div class="card-trend" id="balanceTrend"></div>
+          </div>
+          <div class="card card-income">
+            <div class="card-label">Total Income</div>
+            <div class="card-value income-color" id="incomeVal">₹0.00</div>
+          </div>
+          <div class="card card-expense">
+            <div class="card-label">Total Expense</div>
+            <div class="card-value expense-color" id="expenseVal">₹0.00</div>
+          </div>
+          <div class="card card-savings">
+            <div class="card-label">Savings Rate</div>
+            <div class="card-value savings-color" id="savingsVal">0%</div>
+          </div>
+        </div>
+
+        <!-- CHART -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Cash Flow</h3>
+            <div class="chart-legend">
+              <span class="legend-dot income-bg"></span> Income
+              <span class="legend-dot expense-bg"></span> Expense
+            </div>
+          </div>
+          <canvas id="cashFlowChart" height="100"></canvas>
+        </div>
+
+        <!-- TRANSACTIONS -->
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Transactions</h3>
+            <div class="filter-group">
+              <button class="filter-btn active" onclick="App.setFilter('all', this)">All</button>
+              <button class="filter-btn" onclick="App.setFilter('income', this)">Income</button>
+              <button class="filter-btn" onclick="App.setFilter('expense', this)">Expense</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="txTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state hidden">
+              <div class="empty-icon">💸</div>
+              <p>No transactions yet</p>
+              <small>Click "+ Add" to log your first one</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SETTINGS -->
+    <main id="settingsSection" class="page-section hidden">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <h1>Settings</h1>
+            <p class="page-sub">Manage your preferences</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Profile</h3>
+            <div class="form-group">
+              <label>Display Name</label>
+              <input type="text" id="profileName" placeholder="Your name" />
+            </div>
+            <button class="btn-primary" onclick="App.saveProfile()">Save Profile</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Currency</h3>
+            <div class="form-group">
+              <label>Preferred Currency</label>
+              <select id="currencySelect">
+                <option value="₹">INR (₹)</option>
+                <option value="$">USD ($)</option>
+                <option value="€">EUR (€)</option>
+                <option value="£">GBP (£)</option>
+                <option value="¥">JPY (¥)</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="App.saveCurrency()">Save Currency</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Appearance</h3>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Dark Mode</div>
+                <div class="toggle-sub">Easy on the eyes at night</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="darkToggle" onchange="App.toggleTheme()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-card danger-card">
+            <h3>Danger Zone</h3>
+            <p>This will permanently delete all your transactions and reset the app.</p>
+            <button class="btn-danger" onclick="App.resetAll()">Reset All Data</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ADD TRANSACTION MODAL -->
+  <div id="modalOverlay" class="modal-overlay hidden" onclick="App.closeModalOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Transaction</h3>
+        <button class="modal-close" onclick="App.closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="type-toggle">
+          <button class="type-btn income-btn active" id="typeIncome" onclick="App.setType('income')">Income</button>
+          <button class="type-btn expense-btn" id="typeExpense" onclick="App.setType('expense')">Expense</button>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="txDesc" placeholder="e.g. Freelance payment" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Amount</label>
+            <input type="number" id="txAmount" placeholder="0.00" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="txDate" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="txCategory">
+            <option value="">Select category</option>
+            <option>Salary</option>
+            <option>Food & Dining</option>
+            <option>Shopping</option>
+            <option>Recharge & Bills</option>
+            <option>Petrol & Auto</option>
+            <option>Utilities</option>
+            <option>Entertainment</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div id="modalError" class="error-msg"></div>
+        <button class="btn-primary full-width" onclick="App.saveTransaction()">Save Transaction</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

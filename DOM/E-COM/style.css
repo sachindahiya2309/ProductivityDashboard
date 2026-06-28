@@ -1,0 +1,426 @@
+/* ==========================
+   GOOGLE FONT
+========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f7fb;
+    color:#333;
+    min-height:100vh;
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.header h1{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.header p{
+    opacity:0.9;
+}
+
+/* ==========================
+   FORM SECTION
+========================== */
+
+.form-section{
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    margin-bottom:20px;
+    color:#2563eb;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 8px rgba(37,99,235,.2);
+}
+
+.error{
+    color:#dc2626;
+    margin-top:5px;
+    font-size:13px;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn{
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.primary-btn{
+    width:100%;
+    background:#2563eb;
+    color:white;
+    padding:14px;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.primary-btn:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================
+   CONTROLS
+========================== */
+
+.controls-section{
+    margin-top:30px;
+}
+
+.controls{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.control-box input,
+.control-box select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    background:white;
+}
+
+/* ==========================
+   STATS
+========================== */
+
+.stats-section{
+    margin-top:25px;
+}
+
+.stat-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.stat-card h3{
+    color:#6b7280;
+}
+
+.stat-card p{
+    font-size:2rem;
+    font-weight:700;
+    color:#2563eb;
+}
+
+/* ==========================
+   EMPTY STATE
+========================== */
+
+.empty-state{
+    text-align:center;
+    padding:50px 20px;
+    color:#6b7280;
+}
+
+.empty-state i{
+    font-size:4rem;
+    margin-bottom:15px;
+    color:#9ca3af;
+}
+
+.empty-state h2{
+    margin-bottom:10px;
+}
+
+/* ==========================
+   PRODUCT GRID
+========================== */
+
+.product-grid{
+    margin-top:30px;
+    margin-bottom:40px;
+
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fill,minmax(280px,1fr));
+
+    gap:25px;
+}
+
+/* ==========================
+   PRODUCT CARD
+========================== */
+
+.product-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.08);
+
+    transition:all .3s ease;
+    animation:fadeIn .4s ease;
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+    box-shadow:
+    0 15px 30px rgba(0,0,0,.15);
+}
+
+.image-wrapper{
+    height:220px;
+    overflow:hidden;
+}
+
+.product-image{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.product-card:hover .product-image{
+    transform:scale(1.08);
+}
+
+.product-content{
+    padding:18px;
+}
+
+/* ==========================
+   CATEGORY
+========================== */
+
+.category-badge{
+    display:inline-block;
+
+    background:#dbeafe;
+    color:#1e40af;
+
+    padding:5px 12px;
+    border-radius:20px;
+
+    font-size:12px;
+    font-weight:600;
+
+    margin-bottom:12px;
+}
+
+/* ==========================
+   PRODUCT INFO
+========================== */
+
+.product-title{
+    font-size:1.2rem;
+    margin-bottom:10px;
+}
+
+.product-price{
+    color:#16a34a;
+    margin-bottom:10px;
+}
+
+.product-description{
+    color:#6b7280;
+    line-height:1.5;
+    margin-bottom:15px;
+}
+
+/* ==========================
+   CARD BUTTONS
+========================== */
+
+.card-actions{
+    display:flex;
+    gap:10px;
+}
+
+.edit-btn{
+    flex:1;
+    background:#f59e0b;
+    color:white;
+    padding:10px;
+    border-radius:8px;
+}
+
+.edit-btn:hover{
+    background:#d97706;
+}
+
+.delete-btn{
+    flex:1;
+    background:#ef4444;
+    color:white;
+    padding:10px;
+    border-radius:8px;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+/* ==========================
+   TOAST
+========================== */
+
+.toast{
+    position:fixed;
+
+    top:20px;
+    right:20px;
+
+    background:#16a34a;
+    color:white;
+
+    padding:14px 22px;
+    border-radius:8px;
+
+    font-weight:600;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateY(-20px);
+
+    transition:all .3s ease;
+
+    z-index:1000;
+}
+
+.toast.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================
+   TABLET
+========================== */
+
+@media(max-width:768px){
+
+    .header h1{
+        font-size:1.6rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:500px){
+
+    .header{
+        padding:30px 15px;
+    }
+
+    .header h1{
+        font-size:1.4rem;
+    }
+
+    .product-grid{
+        grid-template-columns:1fr;
+    }
+
+    .card-actions{
+        flex-direction:column;
+    }
+
+}
