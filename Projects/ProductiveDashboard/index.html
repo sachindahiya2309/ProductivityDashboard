@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productivity Dashboard</title>
+
+<script>
+  var t = localStorage.getItem("theme");
+  if(t == "light" || t == "dark"){
+    document.documentElement.setAttribute("data-theme", t);
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+  var hr = new Date().getHours();
+  if(hr < 12){
+    document.documentElement.setAttribute("data-scene", "day");
+  } else {
+    document.documentElement.setAttribute("data-scene", "night");
+  }
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="sky"></div>
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="ground"></div>
+  <div class="path1"></div>
+  <div class="trees"></div>
+</div>
+
+<div id="homePage">
+
+  <div class="topRow">
+    <h1>Productivity Dashboard</h1>
+    <button id="themeBtn"><span id="themeDot"></span></button>
+  </div>
+
+  <div class="infoBox">
+    <div class="leftBox">
+      <p id="dateText">--</p>
+      <p id="timeText">--</p>
+      <p id="placeText">Locating...</p>
+    </div>
+    <div class="line1"></div>
+    <div class="rightBox">
+      <p id="tempText">--</p>
+      <p id="condText">Loading weather...</p>
+      <p class="small">Heat Index: <span id="heatText">--</span></p>
+      <p class="small">Humidity: <span id="humText">--</span></p>
+      <p class="small">Wind: <span id="windText">--</span></p>
+    </div>
+  </div>
+
+</div>
+
+<div id="dock">
+  <button class="dockBtn" onclick="openPage('todo')">📝</button>
+  <button class="dockBtn" onclick="openPage('planner')">📅</button>
+  <button class="dockBtn" onclick="openPage('goals')">🎯</button>
+  <button class="dockBtn" onclick="openPage('timer')">⏱️</button>
+  <button class="dockBtn" onclick="openPage('quote')">💬</button>
+</div>
+
+<!-- TODO -->
+<div class="page" id="page-todo">
+  <button class="backBtn" onclick="closePage()">Back</button>
+  <h2>Todo List</h2>
+  <div class="row1">
+    <input type="text" id="taskInput" placeholder="Add a task">
+    <button onclick="addTask()">Add</button>
+  </div>
+  <ul id="taskList"></ul>
+</div>
+
+<!-- PLANNER -->
+<div class="page" id="page-planner">
+  <button class="backBtn" onclick="closePage()">Back</button>
+  <h2>Daily Planner</h2>
+  <div id="plannerBox"></div>
+</div>
+
+<!-- GOALS -->
+<div class="page" id="page-goals">
+  <button class="backBtn" onclick="closePage()">Back</button>
+  <h2>Daily Goals</h2>
+  <p id="goalText">0 of 0 done</p>
+  <div class="row1">
+    <input type="text" id="goalInput" placeholder="Add a goal">
+    <button onclick="addGoal()">Add</button>
+  </div>
+  <ul id="goalList"></ul>
+</div>
+
+<!-- TIMER -->
+<div class="page" id="page-timer">
+  <button class="backBtn" onclick="closePage()">Back</button>
+  <h2>Focus Timer</h2>
+  <p id="sessionText">Work Session</p>
+  <h1 id="timeLeft">25:00</h1>
+  <button onclick="startTimer()" id="startBtn">Start</button>
+  <button onclick="resetTimer()">Reset</button>
+</div>
+
+<!-- QUOTE -->
+<div class="page" id="page-quote">
+  <button class="backBtn" onclick="closePage()">Back</button>
+  <h2>Motivation</h2>
+  <p id="quoteBox">Loading quote...</p>
+  <p id="quoteBy"></p>
+  <button onclick="getQuote()">New Quote</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
